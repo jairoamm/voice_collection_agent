@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vela Recovery · Collector console</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/console.css">
+  <script src="/vendor/elevenlabs-client.js" defer></script>
+  <script type="module" src="/static/js/console.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo">V</span>Vela Recovery<span class="product">Collector console</span></div>
+    <div class="topbar-meta"><span id="portfolio">Northbank portfolio</span><span class="sep">·</span><span id="as-of">Loading the call queue…</span></div>
+    <div class="desk"><span class="avatar">NB</span>Northbank recoveries desk</div>
+  </header>
+
+  <main class="layout">
+    <section class="workspace">
+      <section id="customer" class="card customer" aria-live="polite">
+        <p class="empty">Loading customers from the portfolio core and the CRM…</p>
+      </section>
+
+      <section id="call" class="card call">
+        <div class="call-head">
+          <div class="call-title">
+            <span id="call-dot" class="dot"></span>
+            <h2>Live call with Sofia</h2>
+            <span id="call-mode" class="muted">No call yet</span>
+          </div>
+          <div class="call-meta">
+            <span id="call-timer" class="timer">00:00</span>
+            <button id="copy-conversation" class="link-button" type="button" hidden>
+              <span class="muted">Conversation</span> <code id="conversation-id"></code>
+            </button>
+            <button id="mute" class="secondary" type="button" disabled>Mute</button>
+            <button id="hangup" class="danger" type="button" disabled>End call</button>
+          </div>
+        </div>
+        <div id="systems-strip" class="systems-strip"></div>
+        <ol id="stepper" class="stepper"></ol>
+        <p id="call-error" class="call-error" hidden></p>
+        <div class="call-body">
+          <div class="pane">
+            <h3>Conversation</h3>
+            <div id="transcript" class="transcript">
+              <p class="empty">Pick a customer in the queue and press <strong>Call with Sofia</strong>. Sofia verifies the
+                customer, gives the required disclosure, chooses a strategy and settles the account through Vela's
+                systems.</p>
+            </div>
+          </div>
+          <div class="pane">
+            <h3>Tools and systems</h3>
+            <ol id="timeline" class="timeline"></ol>
+          </div>
+        </div>
+      </section>
+
+      <section id="analysis" class="card analysis" hidden></section>
+      <section id="crm-update" class="card crm-update" hidden aria-live="polite"></section>
+    </section>
+
+    <aside class="card queue">
+      <div class="queue-head">
+        <h2>Today's call queue</h2>
+        <p class="muted">Ranked by Vela's contact strategy. Legal checks run before every call.</p>
+      </div>
+      <div id="queue-list" class="queue-list"></div>
+      <p class="queue-foot">In production the dialer places this call through ElevenLabs over Twilio or SIP. In this demo
+        the browser is the customer's phone.</p>
+    </aside>
+  </main>
+</body>
+</html>

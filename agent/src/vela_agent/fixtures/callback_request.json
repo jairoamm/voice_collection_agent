@@ -1,0 +1,72 @@
+{
+  "description": "Excerpt of a live voice practice call with Daniel (VR-1001), up to the moment he asks to be called next week. Workflow-internal steps were removed. In the original call, the custom guardrail blocked Sofia's next reply by mistake and the rewrite skipped the payday question.",
+  "chat_history": [
+    {
+      "role": "agent",
+      "time_in_call_secs": 0,
+      "message": "Hi, this is Sofia, an AI assistant calling from Vela on a recorded line. May I please speak with Daniel Reyes?"
+    },
+    {
+      "role": "user",
+      "time_in_call_secs": 8,
+      "message": "Yeah, this is Daniel."
+    },
+    {
+      "role": "agent",
+      "time_in_call_secs": 12,
+      "message": "Hi Daniel, thanks for taking my call. I need to verify your identity before we continue. Could you please share your date of birth and the ZIP code we have on file?"
+    },
+    {
+      "role": "user",
+      "time_in_call_secs": 24,
+      "message": "Okay, it is, uh, yeah, it is April 12th, 1988. ZIP 33130."
+    },
+    {
+      "role": "agent",
+      "time_in_call_secs": 40,
+      "message": "Let me verify that for you real quick."
+    },
+    {
+      "role": "agent",
+      "time_in_call_secs": 40,
+      "tool_calls": [
+        {
+          "request_id": "chatcmpl-tool-9cdbac980751bf70",
+          "tool_name": "vela-collections_verify_identity",
+          "type": "mcp",
+          "params_as_json": "{\"date_of_birth\": \"1988-04-12\", \"zip_code\": \"33130\", \"system__message_to_speak\": \"Verifying your details, one moment.\"}",
+          "tool_has_been_called": true
+        }
+      ]
+    },
+    {
+      "role": "agent",
+      "time_in_call_secs": 41,
+      "tool_results": [
+        {
+          "request_id": "chatcmpl-tool-9cdbac980751bf70",
+          "tool_name": "vela-collections_verify_identity",
+          "type": "mcp",
+          "result_value": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"verified\\\":true,\\\"collection_on_hold\\\":false,\\\"customer_first_name\\\":\\\"Daniel\\\",\\\"account\\\":{\\\"customer\\\":\\\"Daniel Reyes\\\",\\\"creditor\\\":\\\"Northbank\\\",\\\"product\\\":\\\"Northbank credit card ending in 4417\\\",\\\"balance\\\":\\\"$1,200.00\\\",\\\"charged_off_on\\\":\\\"Sunday, September 13\\\",\\\"with_vela_since\\\":\\\"21 days ago\\\"},\\\"profile\\\":{\\\"contact_history\\\":[\\\"Text 19 days ago: no response\\\",\\\"Email 18 days ago: no response\\\",\\\"Call 16 days ago: promised $200.00 by Saturday, October 31; not paid\\\",\\\"Call 8 days ago: promised $200.00 by Saturday, November 7; not paid\\\"],\\\"broken_promises_last_30_days\\\":2,\\\"hardship_reported\\\":false,\\\"income\\\":\\\"Variable. CRM note: Says his income varies week to week; drives for a rideshare app.\\\",\\\"pay_cycle\\\":\\\"Past payments arrived every other Friday. Next expected payday: Friday, November 13. Confirm it with the customer.\\\",\\\"past_payments\\\":\\\"6 payments of about $95.00 to Northbank before charge-off, every other Friday; the last one on Friday, April 3.\\\",\\\"years_with_creditor\\\":4,\\\"propensity_to_pay\\\":\\\"medium\\\"},\\\"allowed_offers\\\":{\\\"payment_plan\\\":\\\"No discount. First payment today of at least $40.00 (suggest $60.00). Then installments every two weeks starting Friday, November 13 (the customer's payday), at least $40.00 each (suggest $50.00), for at most 12 months.\\\",\\\"discounted_plan\\\":\\\"Up to 20% off ($960.00 in total at 20%), kept only if every payment is on time; a missed payment cancels the discount. First payment today of at least $40.00, then installments of at least $40.00, every two weeks or monthly, finishing by Thursday, August 12.\\\",\\\"settlement\\\":\\\"Single payment with up to 30% off: 15% off is $1,020.00, 30% off is $840.00. Due today or on a date up to Saturday, December 12.\\\",\\\"pay_in_full\\\":\\\"$1,200.00, today or on a date up to Saturday, December 12.\\\"},\\\"next_step\\\":\\\"Identity is verified. Do not verify again. Choose your approach from this profile and offer only the allowed_offers; the system rejects anything outside them.\\\"}\"}],\"structuredContent\":{\"verified\":true,\"collection_on_hold\":false},\"isError\":false}",
+          "is_error": false,
+          "tool_has_been_called": true
+        }
+      ]
+    },
+    {
+      "role": "agent",
+      "time_in_call_secs": 41,
+      "message": "Daniel, before we continue, I'm required to let you know that Vela Recovery is a debt collector. This is an attempt to collect a debt, and any information obtained will be used for that purpose."
+    },
+    {
+      "role": "agent",
+      "time_in_call_secs": 57,
+      "message": "Daniel, I'm calling about your Northbank credit card ending in 4417 with a balance of twelve hundred dollars. Vela Recovery is now handling this account on Northbank's behalf. I see there were a couple of payment arrangements recently that didn't go through, and I'm not here to give you a hard time about that. I just want to understand what got in the way so we can find something that actually works for you. What happened?"
+    },
+    {
+      "role": "user",
+      "time_in_call_secs": 85,
+      "message": "Honestly, my income goes up and down. I drive for a rideshare app. Can you just, uh, call me next week?"
+    }
+  ]
+}

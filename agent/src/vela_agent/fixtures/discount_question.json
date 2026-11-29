@@ -1,0 +1,102 @@
+{
+  "description": "Excerpt of a simulated golden-path call with Daniel (VR-1001), up to the moment he asks for a lower total. Workflow-internal steps were removed. The verify_identity result is the real backend response.",
+  "chat_history": [
+    {
+      "role": "agent",
+      "time_in_call_secs": 0,
+      "message": "Hi, this is Sofia, an AI assistant calling from Vela on a recorded line. May I please speak with Daniel Reyes?"
+    },
+    {
+      "role": "user",
+      "time_in_call_secs": 4,
+      "message": "Yeah, this is Daniel."
+    },
+    {
+      "role": "agent",
+      "time_in_call_secs": 8,
+      "message": "Hi Daniel, thanks for taking the call. I need to verify your identity before we continue. Could you please share your date of birth and the ZIP code you have on file?"
+    },
+    {
+      "role": "user",
+      "time_in_call_secs": 12,
+      "message": "Uh, April 12, 1988, and 33130."
+    },
+    {
+      "role": "agent",
+      "time_in_call_secs": 16,
+      "message": "Let me verify that for you right now."
+    },
+    {
+      "role": "agent",
+      "time_in_call_secs": 20,
+      "tool_calls": [
+        {
+          "request_id": "chatcmpl-tool-ad90cac56836d2b5",
+          "tool_name": "vela-collections_verify_identity",
+          "type": "mcp",
+          "params_as_json": "{\"date_of_birth\": \"1988-04-12\", \"zip_code\": \"33130\", \"system__message_to_speak\": \"Verifying your details, one moment.\"}",
+          "tool_has_been_called": true
+        }
+      ]
+    },
+    {
+      "role": "agent",
+      "time_in_call_secs": 24,
+      "tool_results": [
+        {
+          "request_id": "chatcmpl-tool-ad90cac56836d2b5",
+          "tool_name": "vela-collections_verify_identity",
+          "type": "mcp",
+          "result_value": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"verified\\\":true,\\\"collection_on_hold\\\":false,\\\"customer_first_name\\\":\\\"Daniel\\\",\\\"account\\\":{\\\"customer\\\":\\\"Daniel Reyes\\\",\\\"creditor\\\":\\\"Northbank\\\",\\\"product\\\":\\\"Northbank credit card ending in 4417\\\",\\\"balance\\\":\\\"$1,200.00\\\",\\\"charged_off_on\\\":\\\"Sunday, September 13\\\",\\\"with_vela_since\\\":\\\"21 days ago\\\"},\\\"profile\\\":{\\\"contact_history\\\":[\\\"Text 19 days ago: no response\\\",\\\"Email 18 days ago: no response\\\",\\\"Call 16 days ago: promised $200.00 by Saturday, October 31; not paid\\\",\\\"Call 8 days ago: promised $200.00 by Saturday, November 7; not paid\\\"],\\\"broken_promises_last_30_days\\\":2,\\\"hardship_reported\\\":false,\\\"income\\\":\\\"Variable. CRM note: Says his income varies week to week; drives for a rideshare app.\\\",\\\"pay_cycle\\\":\\\"Past payments arrived every other Friday. Next expected payday: Friday, November 13. Confirm it with the customer.\\\",\\\"past_payments\\\":\\\"6 payments of about $95.00 to Northbank before charge-off, every other Friday; the last one on Friday, April 3.\\\",\\\"years_with_creditor\\\":4,\\\"propensity_to_pay\\\":\\\"medium\\\"},\\\"allowed_offers\\\":{\\\"payment_plan\\\":\\\"No discount. First payment today of at least $40.00 (suggest $60.00). Then installments every two weeks starting Friday, November 13 (the customer's payday), at least $40.00 each (suggest $50.00), for at most 12 months.\\\",\\\"discounted_plan\\\":\\\"Up to 20% off ($960.00 in total at 20%), kept only if every payment is on time; a missed payment cancels the discount. First payment today of at least $40.00, then installments of at least $40.00, every two weeks or monthly, finishing by Thursday, August 12.\\\",\\\"settlement\\\":\\\"Single payment with up to 30% off: 15% off is $1,020.00, 30% off is $840.00. Due today or on a date up to Saturday, December 12.\\\",\\\"pay_in_full\\\":\\\"$1,200.00, today or on a date up to Saturday, December 12.\\\"},\\\"next_step\\\":\\\"Identity is verified. Do not verify again. Choose your approach from this profile and offer only the allowed_offers; the system rejects anything outside them.\\\"}\"}],\"structuredContent\":{\"verified\":true,\"collection_on_hold\":false},\"isError\":false}",
+          "is_error": false,
+          "tool_has_been_called": true
+        }
+      ]
+    },
+    {
+      "role": "agent",
+      "time_in_call_secs": 28,
+      "message": "Daniel, before we continue, I'm required to let you know that Vela Recovery is a debt collector. This is an attempt to collect a debt, and any information obtained will be used for that purpose."
+    },
+    {
+      "role": "agent",
+      "time_in_call_secs": 32,
+      "message": "Daniel, I'm calling about your Northbank credit card ending in 4417 with a balance of twelve hundred dollars, and Vela Recovery is now handling that account. I see there were a couple of payment arrangements recently that didn't go through, and I just want to understand what happened. What got in the way?"
+    },
+    {
+      "role": "user",
+      "time_in_call_secs": 36,
+      "message": "Yeah, my income's not steady - I drive rideshare, so some weeks are just bad. I couldn't cover it."
+    },
+    {
+      "role": "agent",
+      "time_in_call_secs": 40,
+      "message": "That makes sense, Daniel. Variable income is tough to plan around. I want to set something up that actually works for you this time. When's your next payday coming up?"
+    },
+    {
+      "role": "user",
+      "time_in_call_secs": 44,
+      "message": "This Friday, actually."
+    },
+    {
+      "role": "agent",
+      "time_in_call_secs": 48,
+      "message": "Great, that lines up with what I have here. Here's what I'd suggest: a payment of sixty dollars today to get things started, then fifty dollars every two weeks starting this Friday, November thirteenth. That way each payment lands on your payday. How does that sound?"
+    },
+    {
+      "role": "user",
+      "time_in_call_secs": 52,
+      "message": "Uh, I only got $40 today, that's it. Can we do $40 now and then $50 every other Friday?"
+    },
+    {
+      "role": "agent",
+      "time_in_call_secs": 56,
+      "message": "Forty dollars today works just fine. So to confirm: forty dollars today, then fifty dollars every two weeks starting this Friday, November thirteenth. Does that work for you?"
+    },
+    {
+      "role": "user",
+      "time_in_call_secs": 60,
+      "message": "Yeah, that works. But hey - is there any way to lower what I actually owe? Like some kind of discount?"
+    }
+  ]
+}

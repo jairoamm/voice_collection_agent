@@ -1,0 +1,300 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="vela-architecture" name="Architecture">
+    <mxGraphModel dx="1600" dy="960" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1880" pageHeight="1050" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="&lt;b&gt;Sofia, the Vela Recovery collections agent&lt;/b&gt; · ElevenLabs Agents + AWS" style="text;html=1;fontSize=20;fontColor=#1A1A1A;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="20" y="10" width="900" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="customer" value="&lt;b&gt;Customer&lt;/b&gt;&lt;br&gt;on the&lt;br&gt;browser call" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#FFFFFF;strokeColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="160" y="290" width="34" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="el" value="&lt;b&gt;ElevenLabs Agents platform&lt;/b&gt;" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#F6F3FF;strokeColor=#6E56CF;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontSize=14;fontColor=#3B2A86;" vertex="1" parent="1">
+          <mxGeometry x="400" y="60" width="560" height="760" as="geometry" />
+        </mxCell>
+        <mxCell id="voice" value="&lt;b&gt;Sofia (voice agent)&lt;/b&gt;&lt;br&gt;Scribe realtime (ASR) → GLM 5.2 → Eleven v4 Turbo (TTS)&lt;br&gt;turn detection · soft timeouts · interruptions" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#FFFFFF;strokeColor=#6E56CF;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="430" y="105" width="500" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="wf" value="&lt;b&gt;Workflow&lt;/b&gt;: the agent chooses the strategy; legal holds are a rule" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6E56CF;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="430" y="185" width="500" height="250" as="geometry" />
+        </mxCell>
+        <mxCell id="n_verify" value="Identity&lt;br&gt;verification" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#EDE9FE;strokeColor=#6E56CF;" vertex="1" parent="1">
+          <mxGeometry x="445" y="290" width="90" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="n_say" value="Debt collector&lt;br&gt;disclosure&lt;br&gt;&lt;i&gt;(say node, literal)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#EDE9FE;strokeColor=#6E56CF;" vertex="1" parent="1">
+          <mxGeometry x="555" y="284" width="100" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="n_hold" value="Compliance hold" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#FDECEC;strokeColor=#C0392B;" vertex="1" parent="1">
+          <mxGeometry x="720" y="222" width="200" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="n_rebuild" value="&lt;b&gt;Strategy: rebuild commitment&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#E8F5EE;strokeColor=#14804A;" vertex="1" parent="1">
+          <mxGeometry x="720" y="264" width="200" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="n_quick" value="Strategy: quick settlement" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#E8F5EE;strokeColor=#14804A;" vertex="1" parent="1">
+          <mxGeometry x="720" y="306" width="200" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="n_hardship" value="Strategy: hardship support" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#FFF4E5;strokeColor=#B26A00;" vertex="1" parent="1">
+          <mxGeometry x="720" y="348" width="200" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="wf_note" value="rule: collection_on_hold · LLM conditions: broken promises / hardship · default: early contact" style="text;html=1;fontSize=10;fontColor=#5B6475;align=left;" vertex="1" parent="1">
+          <mxGeometry x="445" y="398" width="480" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="e_v_s" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#6E56CF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n_verify" target="n_say">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_say_n_hold" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#C0392B;strokeWidth=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n_say" target="n_hold">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="688" y="313" />
+              <mxPoint x="688" y="237" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_say_n_rebuild" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#14804A;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n_say" target="n_rebuild">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="688" y="313" />
+              <mxPoint x="688" y="279" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_say_n_quick" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#14804A;strokeWidth=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n_say" target="n_quick">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="688" y="313" />
+              <mxPoint x="688" y="321" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_say_n_hardship" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#B26A00;strokeWidth=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n_say" target="n_hardship">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="688" y="313" />
+              <mxPoint x="688" y="363" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tools" value="&lt;b&gt;Tools&lt;/b&gt;" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6E56CF;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="430" y="452" width="500" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="t_mcp" value="&lt;b&gt;MCP server &quot;vela-collections&quot;&lt;/b&gt;&lt;br&gt;verify_identity · create_payment_arrangement&lt;br&gt;escalate_to_specialist · search_client_playbook&lt;br&gt;&lt;i&gt;context in _meta · assignments → dynamic variables&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#EDE9FE;strokeColor=#6E56CF;" vertex="1" parent="1">
+          <mxGeometry x="445" y="480" width="290" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="t_webhook" value="&lt;b&gt;Webhook tool&lt;/b&gt;&lt;br&gt;check_payment_status&lt;br&gt;&lt;i&gt;Stripe-shaped API&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#EDE9FE;strokeColor=#6E56CF;" vertex="1" parent="1">
+          <mxGeometry x="750" y="480" width="165" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="t_system" value="System tools: skip_turn (wait while paying) · end_call · workspace secret: API token&lt;br&gt;&lt;b&gt;Human handoff&lt;/b&gt;: transfer_to_number on an explicit request, phone calls only · Twilio warm transfer · SIP REFER with the account ID in UUI" style="text;html=1;fontSize=10;fontColor=#3B2A86;align=left;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="445" y="557" width="480" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="guard" value="&lt;b&gt;Guardrails&lt;/b&gt;&lt;br&gt;prompt injection · focus · no threats (blocking)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#FFFFFF;strokeColor=#6E56CF;" vertex="1" parent="1">
+          <mxGeometry x="430" y="618" width="240" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="quality" value="&lt;b&gt;Quality&lt;/b&gt;&lt;br&gt;6 evaluation criteria · data collection&lt;br&gt;6 simulations · 4 single-turn checks" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#FFFFFF;strokeColor=#6E56CF;" vertex="1" parent="1">
+          <mxGeometry x="690" y="618" width="240" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="asc" value="&lt;b&gt;Agent as code&lt;/b&gt;&lt;br&gt;Python SDK (vela-deploy)&lt;br&gt;workflow validated with the SDK builder" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#FFFFFF;strokeColor=#6E56CF;" vertex="1" parent="1">
+          <mxGeometry x="430" y="690" width="240" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="kb" value="&lt;b&gt;Knowledge base (RAG)&lt;/b&gt;&lt;br&gt;customer FAQ · only after verification" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#FFFFFF;strokeColor=#6E56CF;" vertex="1" parent="1">
+          <mxGeometry x="690" y="690" width="240" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="aws" value="AWS account (us-east-1) · infrastructure as code with CDK" style="points=[];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=13;fontStyle=1;container=0;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_aws_cloud_alt;strokeColor=#232F3E;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#232F3E;dashed=0;" vertex="1" parent="1">
+          <mxGeometry x="1010" y="60" width="600" height="760" as="geometry" />
+        </mxCell>
+        <mxCell id="apigw" value="&lt;b&gt;API Gateway&lt;/b&gt;&lt;br&gt;TLS 1.2+ · IP allowlist&lt;br&gt;bearer token" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.api_gateway;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="290" width="56" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="lambda" value="&lt;b&gt;MCP server (Lambda)&lt;/b&gt;&lt;br&gt;creditor limits&lt;br&gt;arrangements" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;" vertex="1" parent="1">
+          <mxGeometry x="1240" y="290" width="56" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="secrets" value="&lt;b&gt;Secrets Manager&lt;/b&gt;" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#DD344C;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.secrets_manager;" vertex="1" parent="1">
+          <mxGeometry x="1420" y="110" width="48" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="dynamo" value="&lt;b&gt;DynamoDB&lt;/b&gt;&lt;br&gt;call state · payments&lt;br&gt;CRM call log" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#C925D1;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.dynamodb;" vertex="1" parent="1">
+          <mxGeometry x="1420" y="230" width="48" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="ses" value="&lt;b&gt;Amazon SES&lt;/b&gt;&lt;br&gt;written agreement email" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#DD344C;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.simple_email_service;" vertex="1" parent="1">
+          <mxGeometry x="1420" y="350" width="48" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="bedrock" value="&lt;b&gt;Bedrock KB&lt;/b&gt;&lt;br&gt;Northbank playbook&lt;br&gt;S3 Vectors · Titan v2" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#01A88D;strokeColor=#ffffff;dashed=0;labelPosition=right;verticalLabelPosition=middle;align=left;verticalAlign=middle;spacingLeft=6;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.bedrock;" vertex="1" parent="1">
+          <mxGeometry x="1420" y="470" width="48" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="e_api_lambda" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#232F3E;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="apigw" target="lambda">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_l_secrets" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#232F3E;dashed=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="lambda" target="secrets">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1350" y="318" />
+              <mxPoint x="1350" y="134" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_l_dynamo" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#232F3E;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="lambda" target="dynamo">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1350" y="318" />
+              <mxPoint x="1350" y="254" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_l_ses" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#232F3E;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="lambda" target="ses">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1350" y="318" />
+              <mxPoint x="1350" y="374" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_l_bedrock" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#232F3E;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="lambda" target="bedrock">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1350" y="318" />
+              <mxPoint x="1350" y="494" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sync" value="&lt;b&gt;Sync (Lambda)&lt;/b&gt;&lt;br&gt;FAQ → ElevenLabs&lt;br&gt;playbook → Bedrock" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;" vertex="1" parent="1">
+          <mxGeometry x="1068" y="650" width="48" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="eb" value="&lt;b&gt;EventBridge&lt;/b&gt;&lt;br&gt;object changed" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.eventbridge;" vertex="1" parent="1">
+          <mxGeometry x="1244" y="650" width="48" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" value="&lt;b&gt;S3 (private)&lt;/b&gt;&lt;br&gt;customer-faq/&lt;br&gt;internal-playbooks/" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#7AA116;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.s3;" vertex="1" parent="1">
+          <mxGeometry x="1420" y="650" width="48" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="pipe_label" value="&lt;b&gt;Knowledge pipeline&lt;/b&gt;: S3 is the source of truth for both knowledge bases" style="text;html=1;fontSize=11;fontColor=#232F3E;align=left;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="772" width="560" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="e_s3_eb" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#232F3E;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="s3" target="eb">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_eb_sync" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#232F3E;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="eb" target="sync">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_sync_bedrock" value="ingest" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#232F3E;dashed=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="sync" target="bedrock">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1092" y="600" />
+              <mxPoint x="1444" y="600" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_sync_kb" value="knowledge base API" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#6E56CF;dashed=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="sync" target="kb">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1000" y="674" />
+              <mxPoint x="1000" y="718" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_mcp" value="MCP · Streamable HTTP" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#6E56CF;strokeWidth=2;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" edge="1" parent="1" source="t_mcp" target="apigw">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="590" y="444" />
+              <mxPoint x="985" y="444" />
+              <mxPoint x="985" y="304" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_webhook" value="REST GET" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#6E56CF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;" edge="1" parent="1" source="t_webhook" target="apigw">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1000" y="516" />
+              <mxPoint x="1000" y="332" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_voice" value="WebRTC call&lt;br&gt;token from the&lt;br&gt;console server" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#FFFFFF;startArrow=block;startFill=1;strokeColor=#1A1A1A;strokeWidth=2;fontSize=10;exitX=1;exitY=0.336;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="console" target="voice">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="checkout" value="&lt;b&gt;Simulated checkout&lt;/b&gt;&lt;br&gt;same local server as the console&lt;br&gt;127.0.0.1 only · Stripe-compatible&lt;br&gt;&lt;i&gt;Stripe Checkout in production&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#FFFFFF;strokeColor=#1A1A1A;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="1660" y="110" width="190" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="inbox" value="&lt;b&gt;Customer inbox&lt;/b&gt;&lt;br&gt;terms + secure pay link" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#FFFFFF;strokeColor=#1A1A1A;" vertex="1" parent="1">
+          <mxGeometry x="1660" y="346" width="190" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ses_inbox" value="email" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#1A1A1A;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="ses" target="inbox">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_inbox_checkout" value="click pay link" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#1A1A1A;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="inbox" target="checkout">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_checkout_dynamo" value="mark paid" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#1A1A1A;dashed=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="checkout" target="dynamo">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1560" y="143" />
+              <mxPoint x="1560" y="254" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="prod" value="&lt;b&gt;Path to production&lt;/b&gt;: Twilio or SIP telephony (turns on the human handoff) · real core and CRM behind the same MCP tools · Stripe Checkout · OAuth2 client credentials instead of a shared token · post-call webhook writing outcomes to the CRM · CI/CD running the agent tests before every change" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FAFAFA;strokeColor=#5B6475;dashed=1;fontSize=12;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="400" y="970" width="1450" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="trigger_label" value="&lt;b&gt;Who triggers the call&lt;/b&gt; (production design. In the demo, a collector picks the customer in the console, which reads the same contact strategy, and the browser is the phone)" style="text;html=1;fontSize=12;fontColor=#1A1A1A;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="400" y="832" width="1300" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="trg_strategy" value="&lt;b&gt;Vela contact strategy&lt;/b&gt; (deployed)&lt;br&gt;ranks the placed accounts, with reasons&lt;br&gt;rules today; a propensity model later" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#FAFAFA;strokeColor=#5B6475;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="400" y="860" width="280" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="trg_gates" value="&lt;b&gt;Compliance gates&lt;/b&gt; (deployed)&lt;br&gt;8 a.m. to 9 p.m. local · Reg F: 7 calls in 7 days&lt;br&gt;7-day wait after a conversation · legal holds" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#FAFAFA;strokeColor=#5B6475;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="720" y="860" width="300" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="trg_campaign" value="&lt;b&gt;ElevenLabs outbound campaign&lt;/b&gt;&lt;br&gt;calling windows · retries · callbacks&lt;br&gt;call variables per account" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#FAFAFA;strokeColor=#5B6475;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="860" width="290" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="trg_phone" value="&lt;b&gt;Twilio or SIP&lt;/b&gt;&lt;br&gt;Sofia calls the customer" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#FAFAFA;strokeColor=#5B6475;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="1390" y="860" width="210" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="trg_outcome" value="&lt;b&gt;Call outcome&lt;/b&gt;&lt;br&gt;data collection updates&lt;br&gt;the next priorities" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#FAFAFA;strokeColor=#5B6475;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="1640" y="860" width="210" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="e_trg_1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#5B6475;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="trg_strategy" target="trg_gates">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_trg_2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#5B6475;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="trg_gates" target="trg_campaign">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_trg_3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#5B6475;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="trg_campaign" target="trg_phone">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_trg_4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#5B6475;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="trg_phone" target="trg_outcome">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_trg_loop" value="next sweep" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#5B6475;dashed=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="trg_outcome" target="trg_strategy">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1745" y="946" />
+              <mxPoint x="540" y="946" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="console" value="&lt;b&gt;Collector console&lt;/b&gt;&lt;br&gt;127.0.0.1:4173 · loopback only&lt;br&gt;call queue · customer view&lt;br&gt;live tools · post-call analysis&lt;br&gt;&lt;i&gt;the browser is the customer's phone&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#EEF3FF;strokeColor=#1F4FD8;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="20" y="100" width="210" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="collector" value="&lt;b&gt;Collector&lt;/b&gt;&lt;br&gt;picks who&lt;br&gt;to call" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#FFFFFF;strokeColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="290" width="34" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="e_collector_console" value="starts the call" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#1F4FD8;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.18;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="collector" target="console">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_customer_console" value="talks" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#FFFFFF;startArrow=block;startFill=1;strokeColor=#1A1A1A;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.8;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="customer" target="console">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="contact" value="&lt;b&gt;Contact strategy (Lambda)&lt;/b&gt;&lt;br&gt;call queue · legal checks&lt;br&gt;no HTTP route · IAM only" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;" vertex="1" parent="1">
+          <mxGeometry x="1240" y="130" width="56" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="e_console_contact" value="IAM invoke: ranked call queue" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#1F4FD8;strokeWidth=2;exitX=0.85;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="console" target="contact">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="198.5" y="50" />
+              <mxPoint x="985" y="50" />
+              <mxPoint x="985" y="158" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      <mxCell id="e_postcall" value="post-call webhook&lt;br&gt;(HMAC) → CRM" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#6E56CF;strokeWidth=2;dashed=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.91;entryDx=0;entryDy=0;" edge="1" parent="1" source="quality" target="apigw"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1030" y="644" /><mxPoint x="1030" y="341" /></Array></mxGeometry></mxCell></root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

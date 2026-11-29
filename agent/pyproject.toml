@@ -1,0 +1,46 @@
+[project]
+name = "vela-agent"
+version = "0.1.0"
+description = "Sofia, the Vela Recovery collections voice agent: ElevenLabs agent as code, simulations, and the local collector console with the demo checkout."
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "elevenlabs==2.77.0",
+    "boto3==1.44.1",
+    "fastapi==0.162.5",
+    "uvicorn==0.54.0",
+    "segno==1.6.6",
+    "python-dotenv==1.2.4",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "ruff==0.17.4",
+]
+
+[project.scripts]
+vela-deploy = "vela_agent.deploy:main"
+vela-demo = "vela_agent.console.app:main"
+# Older name for the same local server (the checkout now runs next to the console).
+vela-checkout = "vela_agent.console.app:main"
+vela-simulate = "vela_agent.simulate:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/vela_agent"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# The ElevenLabs SDK still calls a Pydantic v1 API internally; not actionable here.
+filterwarnings = ["ignore::pydantic.PydanticDeprecatedSince20:elevenlabs.*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]

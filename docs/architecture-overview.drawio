@@ -1,0 +1,222 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="vela-overview" name="High-level flow">
+    <mxGraphModel dx="1600" dy="900" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="870" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="&lt;b&gt;One agent, connected to every system that knows the customer&lt;/b&gt; · Vela Recovery, high-level flow" style="text;html=1;fontSize=20;fontColor=#1A1A1A;align=left;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="20" y="10" width="1400" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Vela keeps the customer in the CRM, the debt in the portfolio core and the creditor's rules in the mandate. Sofia reaches all of them in one conversation, through one MCP server. Follow the numbers &lt;font color='#C2410C'&gt;&lt;b&gt;①&lt;/b&gt;&lt;/font&gt; to &lt;font color='#C2410C'&gt;&lt;b&gt;⑥&lt;/b&gt;&lt;/font&gt;." style="text;html=1;fontSize=13;fontColor=#3D4656;align=left;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="20" y="44" width="1560" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="a_head" value="&lt;b&gt;WHO STARTS THE CALL&lt;/b&gt;" style="text;html=1;fontSize=11;fontColor=#5D6779;align=left;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="20" y="88" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="strategy" value="&lt;font color='#C2410C'&gt;&lt;b&gt;①&lt;/b&gt;&lt;/font&gt; &lt;b&gt;Contact strategy&lt;/b&gt;&lt;br&gt;ranks today's accounts from the CRM and the core&lt;br&gt;legal checks: calling hours, Reg F, legal holds" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;align=center;verticalAlign=middle;fillColor=#F1F5F9;strokeColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="20" y="115" width="290" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="console" value="&lt;font color='#C2410C'&gt;&lt;b&gt;②&lt;/b&gt;&lt;/font&gt; &lt;b&gt;Collector console&lt;/b&gt;&lt;br&gt;a collector picks the customer and starts the call&lt;br&gt;&lt;i&gt;production: an outbound campaign dials&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;align=center;verticalAlign=middle;fillColor=#EEF3FF;strokeColor=#1F4FD8;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="20" y="235" width="290" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="customer" value="&lt;b&gt;Customer&lt;/b&gt;&lt;br&gt;on the phone" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#FFFFFF;strokeColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="147" y="385" width="36" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="desk" value="&lt;b&gt;Specialist desk&lt;/b&gt;&lt;br&gt;Vela's collectors&lt;br&gt;&lt;i&gt;phone calls only&lt;/i&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#FFFFFF;strokeColor=#1A1A1A;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="147" y="520" width="36" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="e_strategy_console" value="ranked queue" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#475569;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="strategy" target="console">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="el" value="ElevenLabs Agents" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#F6F3FF;strokeColor=#6E56CF;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontSize=13;fontStyle=1;fontColor=#3B2A86;" vertex="1" parent="1">
+          <mxGeometry x="360" y="88" width="560" height="512" as="geometry" />
+        </mxCell>
+        <mxCell id="voice" value="&lt;b&gt;Sofia, the voice agent&lt;/b&gt;&lt;br&gt;speech to text → LLM → text to speech" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#6E56CF;" vertex="1" parent="1">
+          <mxGeometry x="380" y="125" width="255" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="analysis" value="&lt;font color='#C2410C'&gt;&lt;b&gt;⑥&lt;/b&gt;&lt;/font&gt; &lt;b&gt;After the call&lt;/b&gt;&lt;br&gt;evaluation criteria · data collection&lt;br&gt;post-call webhook to the CRM" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#6E56CF;" vertex="1" parent="1">
+          <mxGeometry x="645" y="125" width="255" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="workflow" value="&lt;b&gt;Workflow&lt;/b&gt;: &lt;font color='#C2410C'&gt;&lt;b&gt;③&lt;/b&gt;&lt;/font&gt; verify the person → debt collector disclosure → &lt;font color='#C2410C'&gt;&lt;b&gt;④&lt;/b&gt;&lt;/font&gt; choose a strategy" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#6E56CF;verticalAlign=top;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="380" y="200" width="520" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="s_rebuild" value="Rebuild commitment&lt;br&gt;&lt;i&gt;broken promises&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;align=center;verticalAlign=middle;fontSize=10;fillColor=#E8F5EE;strokeColor=#14804A;" vertex="1" parent="1">
+          <mxGeometry x="392" y="245" width="117" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="s_quick" value="Quick settlement&lt;br&gt;&lt;i&gt;early contact&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;align=center;verticalAlign=middle;fontSize=10;fillColor=#E8F5EE;strokeColor=#14804A;" vertex="1" parent="1">
+          <mxGeometry x="519" y="245" width="117" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="s_hardship" value="Hardship support&lt;br&gt;&lt;i&gt;hardship&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;align=center;verticalAlign=middle;fontSize=10;fillColor=#FFF5E5;strokeColor=#C46A00;" vertex="1" parent="1">
+          <mxGeometry x="646" y="245" width="117" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="s_hold" value="Compliance hold&lt;br&gt;&lt;i&gt;legal rule&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;align=center;verticalAlign=middle;fontSize=10;fillColor=#FDECEA;strokeColor=#C0392B;" vertex="1" parent="1">
+          <mxGeometry x="773" y="245" width="117" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="guard" value="&lt;b&gt;Guardrails&lt;/b&gt;: nothing disclosed before verification · no threats · stays on topic" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#6E56CF;" vertex="1" parent="1">
+          <mxGeometry x="380" y="315" width="520" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="mcp" value="&lt;b&gt;One MCP server: vela-collections&lt;/b&gt;&lt;br&gt;&lt;font color='#C2410C'&gt;&lt;b&gt;③&lt;/b&gt;&lt;/font&gt; &lt;b&gt;verify_identity&lt;/b&gt;: who is on the line, what they owe, what the creditor allows&lt;br&gt;&lt;font color='#C2410C'&gt;&lt;b&gt;④&lt;/b&gt;&lt;/font&gt; &lt;b&gt;create_payment_arrangement&lt;/b&gt;: validates the deal, creates the pay link, emails the agreement&lt;br&gt;&lt;font color='#C2410C'&gt;&lt;b&gt;⑤&lt;/b&gt;&lt;/font&gt; &lt;b&gt;search_client_playbook&lt;/b&gt; and the customer FAQ: what to say&lt;br&gt;&lt;b&gt;escalate_to_specialist&lt;/b&gt;: opens a case; pauses collection when the law requires it" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;align=center;verticalAlign=middle;fillColor=#EDE9FE;strokeColor=#6E56CF;strokeWidth=2;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="380" y="370" width="520" height="118" as="geometry" />
+        </mxCell>
+        <mxCell id="el_note" value="Same tools for any channel: voice today, chat or a collector's copilot tomorrow." style="text;html=1;fontSize=11;fontColor=#3B2A86;align=left;verticalAlign=middle;whiteSpace=wrap;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="382" y="494" width="516" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="handoff" value="&lt;b&gt;Human handoff&lt;/b&gt; · only when the customer asks for a person&lt;br&gt;warm transfer: Sofia briefs the specialist first · phone calls only" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#6E56CF;" vertex="1" parent="1">
+          <mxGeometry x="380" y="530" width="520" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="e_console_voice" value="starts the call" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#1F4FD8;strokeWidth=2;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.33;entryDx=0;entryDy=0;" edge="1" parent="1" source="console" target="voice">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="335" y="255" />
+              <mxPoint x="335" y="145" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_customer_voice" value="voice" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#FFFFFF;startArrow=block;startFill=1;strokeColor=#1A1A1A;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;" edge="1" parent="1" source="customer" target="voice">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="350" y="417" />
+              <mxPoint x="350" y="170" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_voice_wf" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#6E56CF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="voice" target="workflow">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_handoff_desk" value="transfer" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#6E56CF;strokeWidth=2;dashed=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="handoff" target="desk">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c_head" value="&lt;b&gt;VELA'S SYSTEMS&lt;/b&gt; · where the data and the rules live" style="text;html=1;fontSize=11;fontColor=#5D6779;align=left;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="88" width="580" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="crm" value="&lt;b&gt;CRM&lt;/b&gt; · the customer &amp;nbsp;&lt;font color='#C2410C'&gt;&lt;b&gt;①&lt;/b&gt;&lt;/font&gt; &lt;font color='#C2410C'&gt;&lt;b&gt;③&lt;/b&gt;&lt;/font&gt; &lt;font color='#C2410C'&gt;&lt;b&gt;⑥&lt;/b&gt;&lt;/font&gt;&lt;br&gt;contact details · contact history and promises · legal flags" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;align=center;verticalAlign=middle;fillColor=#F3EEFF;strokeColor=#6D3FD1;strokeWidth=2;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="115" width="580" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="e_mcp_crm" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#6E56CF;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="mcp" target="crm">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="955" y="429" />
+              <mxPoint x="955" y="148" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="core" value="&lt;b&gt;Portfolio core (core de cartera)&lt;/b&gt; · the debt &amp;nbsp;&lt;font color='#C2410C'&gt;&lt;b&gt;①&lt;/b&gt;&lt;/font&gt; &lt;font color='#C2410C'&gt;&lt;b&gt;③&lt;/b&gt;&lt;/font&gt;&lt;br&gt;balance · product · charge-off · placement" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;align=center;verticalAlign=middle;fillColor=#EEF3FF;strokeColor=#1F4FD8;strokeWidth=2;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="197" width="580" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="e_mcp_core" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#6E56CF;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="mcp" target="core">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="955" y="429" />
+              <mxPoint x="955" y="230" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mandate" value="&lt;b&gt;Creditor mandate&lt;/b&gt; · what Northbank allows &amp;nbsp;&lt;font color='#C2410C'&gt;&lt;b&gt;③&lt;/b&gt;&lt;/font&gt; &lt;font color='#C2410C'&gt;&lt;b&gt;④&lt;/b&gt;&lt;/font&gt;&lt;br&gt;maximum discount · plan length · minimum payments" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;align=center;verticalAlign=middle;fillColor=#E6F6F7;strokeColor=#0F7F86;strokeWidth=2;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="279" width="580" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="e_mcp_mandate" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#6E56CF;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="mcp" target="mandate">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="955" y="429" />
+              <mxPoint x="955" y="312" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="payments" value="&lt;b&gt;Payments&lt;/b&gt; · pay link and status &amp;nbsp;&lt;font color='#C2410C'&gt;&lt;b&gt;④&lt;/b&gt;&lt;/font&gt;&lt;br&gt;Stripe-compatible checkout (Stripe in production)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;align=center;verticalAlign=middle;fillColor=#E8F6EE;strokeColor=#12804A;strokeWidth=2;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="361" width="580" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="e_mcp_payments" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#6E56CF;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="mcp" target="payments">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="955" y="429" />
+              <mxPoint x="955" y="394" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="comms" value="&lt;b&gt;Communications&lt;/b&gt; · the written agreement &amp;nbsp;&lt;font color='#C2410C'&gt;&lt;b&gt;④&lt;/b&gt;&lt;/font&gt;&lt;br&gt;email with the terms and the pay link (Amazon SES)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;align=center;verticalAlign=middle;fillColor=#FFF3E8;strokeColor=#C2610C;strokeWidth=2;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="443" width="580" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="e_mcp_comms" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#6E56CF;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="mcp" target="comms">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="955" y="429" />
+              <mxPoint x="955" y="476" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="knowledge" value="&lt;b&gt;Knowledge&lt;/b&gt; · what to say &amp;nbsp;&lt;font color='#C2410C'&gt;&lt;b&gt;⑤&lt;/b&gt;&lt;/font&gt;&lt;br&gt;customer FAQ (ElevenLabs) · creditor playbook (Amazon Bedrock)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;align=center;verticalAlign=middle;fillColor=#FCEFF6;strokeColor=#B0337A;strokeWidth=2;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="525" width="580" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="e_mcp_knowledge" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#6E56CF;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="mcp" target="knowledge">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="955" y="429" />
+              <mxPoint x="955" y="558" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bus_label" value="MCP" style="text;html=1;fontSize=11;fontStyle=1;fontColor=#6E56CF;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="902" y="404" width="50" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="e_analysis_crm" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#C2410C;strokeWidth=2;dashed=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.24;entryDx=0;entryDy=0;" edge="1" parent="1" source="analysis" target="crm">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="935" y="155" />
+              <mxPoint x="935" y="131" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="postcall_label" value="&lt;font color='#C2410C'&gt;&lt;b&gt;⑥&lt;/b&gt;&lt;/font&gt; post-call webhook" style="text;html=1;fontSize=10;fontColor=#C2410C;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="905" y="101" width="120" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="d_head" value="&lt;b&gt;THE FLOW&lt;/b&gt;" style="text;html=1;fontSize=11;fontColor=#5D6779;align=left;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="20" y="644" width="300" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="f1" value="&lt;font color='#C2410C'&gt;&lt;b&gt;①&lt;/b&gt;&lt;/font&gt; &lt;b&gt;Prioritize&lt;/b&gt;&lt;br&gt;the contact strategy ranks the accounts from the CRM and the core, and applies the legal checks" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;align=center;verticalAlign=middle;fillColor=#FAFAFA;strokeColor=#5B6475;" vertex="1" parent="1">
+          <mxGeometry x="20" y="669" width="245" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="f2" value="&lt;font color='#C2410C'&gt;&lt;b&gt;②&lt;/b&gt;&lt;/font&gt; &lt;b&gt;Call&lt;/b&gt;&lt;br&gt;a collector starts the call; Sofia says she is an AI on a recorded line" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;align=center;verticalAlign=middle;fillColor=#FAFAFA;strokeColor=#5B6475;" vertex="1" parent="1">
+          <mxGeometry x="283" y="669" width="245" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="e_f1_f2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#5B6475;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="f1" target="f2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f3" value="&lt;font color='#C2410C'&gt;&lt;b&gt;③&lt;/b&gt;&lt;/font&gt; &lt;b&gt;Verify&lt;/b&gt;&lt;br&gt;date of birth and ZIP against the CRM; only then the debt and the creditor's limits" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;align=center;verticalAlign=middle;fillColor=#FAFAFA;strokeColor=#5B6475;" vertex="1" parent="1">
+          <mxGeometry x="546" y="669" width="245" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="e_f2_f3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#5B6475;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="f2" target="f3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f4" value="&lt;font color='#C2410C'&gt;&lt;b&gt;④&lt;/b&gt;&lt;/font&gt; &lt;b&gt;Agree and pay&lt;/b&gt;&lt;br&gt;Sofia picks a strategy and closes within the mandate; pay link and agreement by email" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;align=center;verticalAlign=middle;fillColor=#FAFAFA;strokeColor=#5B6475;" vertex="1" parent="1">
+          <mxGeometry x="809" y="669" width="245" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="e_f3_f4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#5B6475;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="f3" target="f4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f5" value="&lt;font color='#C2410C'&gt;&lt;b&gt;⑤&lt;/b&gt;&lt;/font&gt; &lt;b&gt;Answer&lt;/b&gt;&lt;br&gt;questions answered from the customer FAQ and the creditor's playbook" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;align=center;verticalAlign=middle;fillColor=#FAFAFA;strokeColor=#5B6475;" vertex="1" parent="1">
+          <mxGeometry x="1072" y="669" width="245" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="e_f4_f5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#5B6475;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="f4" target="f5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f6" value="&lt;font color='#C2410C'&gt;&lt;b&gt;⑥&lt;/b&gt;&lt;/font&gt; &lt;b&gt;Learn&lt;/b&gt;&lt;br&gt;the post-call webhook writes the outcome to the CRM, so the next ranking and the next call see it" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;align=center;verticalAlign=middle;fillColor=#FAFAFA;strokeColor=#5B6475;" vertex="1" parent="1">
+          <mxGeometry x="1335" y="669" width="245" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="e_f5_f6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#5B6475;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="f5" target="f6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_flow_loop" value="next ranking" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=#FFFFFF;strokeColor=#5B6475;dashed=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="f6" target="f1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1437" y="767" />
+              <mxPoint x="142" y="767" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="footer" value="&lt;b&gt;Demo and production&lt;/b&gt;: the CRM, the core and the mandate are simulated behind the same interfaces a real system would use, so connecting the real ones changes neither the tools nor the agent. The console runs on 127.0.0.1; in production it sits behind single sign-on and calls go out through Twilio or SIP." style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#5B6475;dashed=1;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="20" y="786" width="1560" height="48" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

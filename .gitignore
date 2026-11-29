@@ -1,0 +1,31 @@
+node_modules/
+dist/
+coverage/
+
+# CDK
+infra/cdk.out/
+infra/cdk-outputs.json
+
+# Local secrets and deploy state (never commit)
+.env
+.env.*
+!.env.example
+.elevenlabs-state.json
+
+# OS / editor
+.DS_Store
+*.log
+# Local secrets written by `elevenlabs onboard`
+/.env
+# Python (agent/)
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+agent/.simulations/
+
+# Local tool state, not part of the project
+.sf/
+
+# Recording notes, kept local
+docs/loom-script.md
